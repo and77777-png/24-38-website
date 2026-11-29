@@ -1,7 +1,10 @@
 name: 24-38 mobile visual QA
 on:
+  pull_request:
   push:
     branches:
+      - main
+      - update/photo-hero-service-cards-20261129
       - design/purple-fullbleed-mobile-qa-20261120
       - feature/workshop-gallery-new-photos-20261129
   workflow_dispatch:
