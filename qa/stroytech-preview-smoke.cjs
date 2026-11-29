@@ -23,7 +23,7 @@ for(const width of widths){
  await page.locator('#calc-type').selectOption('garage');
  await page.locator('#calc-area').fill('40');
  check((await page.locator('#calc-result').innerText()).includes('0,6–1,4'),width+' recalculated estimate');
- if(width<760){await page.locator('.menu').click();check(await page.locator('.nav').isVisible(),width+' mobile navigation toggles');}
+ if(width<900){await page.locator('.menu').click();check(await page.locator('.nav').isVisible(),width+' mobile navigation toggles');}
  await page.goto(root+'contacts.html',{waitUntil:'domcontentloaded'});
  check(await page.locator('.lead-disabled button[disabled]').count()===1,width+' demo lead form disabled');
  check(runtime.length===0,width+' JavaScript runtime errors: '+runtime.join('; '));
