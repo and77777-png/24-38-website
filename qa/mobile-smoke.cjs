@@ -31,21 +31,16 @@ for(const width of viewports){
     assert(metrics.scroll<=width+2,width+' '+path+' no horizontal overflow '+metrics.scroll+'/'+width);
     assert(metrics.mainVisible,width+' '+path+' main visible');
     if(path==='index.html'){
-      const v=await p.evaluate(()=>{
-       const hero=document.querySelector('.hero'),vid=document.querySelector('#hero-background-video'),frame=vid?.getBoundingClientRect(),container=hero?.getBoundingClientRect();
-       return {fit:getComputedStyle(vid).objectFit,videoWidth:Math.round(frame?.width||0),heroWidth:Math.round(container?.width||0),muted:vid?.muted,loop:vid?.loop,autoplay:vid?.autoplay,playsInline:vid?.playsInline};
+      await p.locator('.hero-photo-layer img').evaluate(img=>img.decode()).catch(()=>{});
+      const heroPhoto=await p.evaluate(()=>{
+        const hero=document.querySelector('.hero'),picture=document.querySelector('.hero-photo-layer img');
+        const frame=picture?.getBoundingClientRect(),container=hero?.getBoundingClientRect();
+        return {fit:picture?getComputedStyle(picture).objectFit:null,photoWidth:Math.round(frame?.width||0),heroWidth:Math.round(container?.width||0),loaded:!!picture?.naturalWidth,videoCount:document.querySelectorAll('video').length};
       });
-      assert(v.fit==='cover',width+' hero video full bleed CSS '+v.fit);
-      assert(Math.abs(v.videoWidth-v.heroWidth)<=2,width+' hero video spans whole frame '+v.videoWidth+'/'+v.heroWidth);
-      assert(v.muted&&v.loop&&v.autoplay&&v.playsInline,width+' hero autoplay attrs');
-      await p.waitForFunction(() => {
-        const el=document.getElementById('hero-background-video');
-        return el && el.readyState>=2;
-      },null,{timeout:15000}).catch(()=>{});
-      const atStart=await p.locator('#hero-background-video').evaluate(el=>({time:el.currentTime,paused:el.paused,readyState:el.readyState}));
-      await p.waitForTimeout(650);
-      const atEnd=await p.locator('#hero-background-video').evaluate(el=>({time:el.currentTime,paused:el.paused,readyState:el.readyState}));
-      assert(!atEnd.paused && atEnd.time-atStart.time>.12,width+' hero video actually advances '+JSON.stringify({from:atStart,to:atEnd}));
+      assert(heroPhoto.fit==='cover',width+' photo hero object-fit cover '+heroPhoto.fit);
+      assert(Math.abs(heroPhoto.photoWidth-heroPhoto.heroWidth)<=2,width+' photo spans whole frame '+heroPhoto.photoWidth+'/'+heroPhoto.heroWidth);
+      assert(heroPhoto.loaded,width+' hero photograph loads');
+      assert(heroPhoto.videoCount===0,width+' no video element loads');
       if(width===390||width===1440){
         await p.locator('[data-contact]').first().click();
         assert(await p.locator('#contact-modal').isVisible(),width+' contact modal opens');
