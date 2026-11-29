@@ -61,7 +61,7 @@ for(const width of viewports){
     }
     if(path==='services.html')assert(await p.locator('.service-item').count()===14,width+' services 14 items');
     if(path==='projects.html'){
-      assert(await p.locator('.works-card').count()===9,width+' portfolio 9 items');
+      assert(await p.locator('.works-card').count()===19,width+' portfolio 19 items');
       await p.evaluate(()=>document.querySelectorAll('.works-card img').forEach(i=>i.loading='eager'));
       await p.waitForTimeout(400);
       const images=await p.locator('.works-card img').evaluateAll(async a=>{
@@ -72,6 +72,8 @@ for(const width of viewports){
       await p.locator('[data-work-filter="styling"]').click();
       const visible=await p.locator('.works-card:visible').count();
       assert(visible===2,width+' styling filter shows 2');
+      await p.locator('[data-work-filter="studio"]').click();
+      assert(await p.locator('.works-card:visible').count()===7,width+' studio filter shows 7');
       await p.locator('[data-work-filter="all"]').click();
       await p.locator('[data-work-open]').first().click();
       assert(await p.locator('.works-lightbox').isVisible(),width+' lightbox opens');
