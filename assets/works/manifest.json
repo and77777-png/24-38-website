@@ -1,8 +1,118 @@
 {
   "brand": "24/38",
   "status": "published",
-  "note": "Девять фотографий, предоставленных студией, опубликованы в assets/works/ (оригиналы WebP и мобильные версии). Марки плёнок и модели автомобилей не уточняются.",
+  "note": "19 предоставленных фотографий опубликованы в assets/works/ — полноразмерные WebP и уменьшенные версии для телефонов. На фотографиях с номерными знаками номера размыты. Не выдумываем марку плёнки, выполненные услуги или количество заказов.",
   "items": [
+    {
+      "slug": "studio-7473",
+      "sourcePhoto": "IMG_7473.jpeg",
+      "category": "studio",
+      "categoryLabel": "Рабочая зона",
+      "title": "Подготовка автомобиля в студии",
+      "description": "Автомобиль в рабочей зоне во время обслуживания.",
+      "image": "assets/works/studio-7473.webp",
+      "thumbnail": "assets/works/studio-7473-sm.webp",
+      "privacy": "На фотографиях с читаемыми регистрационными знаками номера размыты."
+    },
+    {
+      "slug": "studio-7474",
+      "sourcePhoto": "IMG_7474.jpeg",
+      "category": "studio",
+      "categoryLabel": "Рабочая зона",
+      "title": "Рабочее пространство 24/38",
+      "description": "Автомобили и оборудование в рабочей зоне детейлинга.",
+      "image": "assets/works/studio-7474.webp",
+      "thumbnail": "assets/works/studio-7474-sm.webp",
+      "privacy": "На фотографиях с читаемыми регистрационными знаками номера размыты."
+    },
+    {
+      "slug": "studio-7475",
+      "sourcePhoto": "IMG_7475.jpeg",
+      "category": "ppf",
+      "categoryLabel": "Защита кузова",
+      "title": "Защитная оклейка капота",
+      "description": "Мастер разглаживает прозрачную плёнку на капоте автомобиля.",
+      "image": "assets/works/studio-7475.webp",
+      "thumbnail": "assets/works/studio-7475-sm.webp",
+      "privacy": "На фотографиях с читаемыми регистрационными знаками номера размыты."
+    },
+    {
+      "slug": "studio-7476",
+      "sourcePhoto": "IMG_7476.jpeg",
+      "category": "ppf",
+      "categoryLabel": "Защита кузова",
+      "title": "Работа с плёнкой на капоте",
+      "description": "Процесс монтажа защитной плёнки на передней части кузова.",
+      "image": "assets/works/studio-7476.webp",
+      "thumbnail": "assets/works/studio-7476-sm.webp",
+      "privacy": "На фотографиях с читаемыми регистрационными знаками номера размыты."
+    },
+    {
+      "slug": "studio-7477",
+      "sourcePhoto": "IMG_7477.jpeg",
+      "category": "ppf",
+      "categoryLabel": "Защита кузова",
+      "title": "Оклейка передней части кузова",
+      "description": "Влажный монтаж защитной плёнки на капоте автомобиля.",
+      "image": "assets/works/studio-7477.webp",
+      "thumbnail": "assets/works/studio-7477-sm.webp",
+      "privacy": "На фотографиях с читаемыми регистрационными знаками номера размыты."
+    },
+    {
+      "slug": "studio-7478",
+      "sourcePhoto": "IMG_7478.jpeg",
+      "category": "studio",
+      "categoryLabel": "В студии",
+      "title": "Белый кроссовер в студии",
+      "description": "Общий вид автомобиля в рабочем помещении.",
+      "image": "assets/works/studio-7478.webp",
+      "thumbnail": "assets/works/studio-7478-sm.webp",
+      "privacy": "На фотографиях с читаемыми регистрационными знаками номера размыты."
+    },
+    {
+      "slug": "studio-7479",
+      "sourcePhoto": "IMG_7479.jpeg",
+      "category": "studio",
+      "categoryLabel": "В студии",
+      "title": "Автомобили в мастерской",
+      "description": "Рабочая зона студии и автомобили на обслуживании.",
+      "image": "assets/works/studio-7479.webp",
+      "thumbnail": "assets/works/studio-7479-sm.webp",
+      "privacy": "На фотографиях с читаемыми регистрационными знаками номера размыты."
+    },
+    {
+      "slug": "studio-7480",
+      "sourcePhoto": "IMG_7480.jpeg",
+      "category": "studio",
+      "categoryLabel": "Детали автомобиля",
+      "title": "Задняя часть белого кроссовера",
+      "description": "Форма кузова и задний фонарь — крупный ракурс.",
+      "image": "assets/works/studio-7480.webp",
+      "thumbnail": "assets/works/studio-7480-sm.webp",
+      "privacy": "На фотографиях с читаемыми регистрационными знаками номера размыты."
+    },
+    {
+      "slug": "studio-7481",
+      "sourcePhoto": "IMG_7481.jpeg",
+      "category": "studio",
+      "categoryLabel": "Детали автомобиля",
+      "title": "Задняя оптика кроссовера",
+      "description": "Крупный план задней светотехники и кузовных элементов.",
+      "image": "assets/works/studio-7481.webp",
+      "thumbnail": "assets/works/studio-7481-sm.webp",
+      "privacy": "На фотографиях с читаемыми регистрационными знаками номера размыты."
+    },
+    {
+      "slug": "studio-7482",
+      "sourcePhoto": "IMG_7482.jpeg",
+      "category": "studio",
+      "categoryLabel": "Детали автомобиля",
+      "title": "Детали кузова — задний ракурс",
+      "description": "Поверхности кузова и задняя светотехника автомобиля.",
+      "image": "assets/works/studio-7482.webp",
+      "thumbnail": "assets/works/studio-7482-sm.webp",
+      "privacy": "На фотографиях с читаемыми регистрационными знаками номера размыты."
+    },
     {
       "slug": "mirror-ppf-work",
       "sourcePhoto": 7,

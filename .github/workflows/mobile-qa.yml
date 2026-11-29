@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - design/purple-fullbleed-mobile-qa-20261120
+      - feature/workshop-gallery-new-photos-20261129
   workflow_dispatch:
 jobs:
   browser-audit:
