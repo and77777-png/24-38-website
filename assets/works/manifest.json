@@ -1,8 +1,118 @@
 {
   "brand": "24/38",
-  "status": "published",
-  "note": "19 предоставленных фотографий опубликованы в assets/works/ — полноразмерные WebP и уменьшенные версии для телефонов. На фотографиях с номерными знаками номера размыты. Не выдумываем марку плёнки, выполненные услуги или количество заказов.",
+  "status": "pending-new-assets",
+  "note": "В текущей основной ветке опубликованы 19 фотографий. Этот PR добавляет 10 новых карточек: 29 после загрузки двадцати файлов WebP в assets/works. Изображения на IMG_7463 и IMG_7465 с размытыми номерами. Ветка PR не должна объединяться до загрузки всех десяти новых пар фото.",
   "items": [
+    {
+      "n": "7461",
+      "slug": "detail-7461",
+      "sourcePhoto": "IMG_7461.jpeg",
+      "category": "detailing",
+      "categoryLabel": "Детейлинг кузова",
+      "title": "Чёрный BMW — внешний вид",
+      "description": "Чёрный BMW в рабочей зоне детейлинг-студии. Кадр автомобиля спереди.",
+      "image": "assets/works/detail-7461.webp",
+      "thumbnail": "assets/works/detail-7461-sm.webp"
+    },
+    {
+      "n": "7462",
+      "slug": "detail-7462",
+      "sourcePhoto": "IMG_7462.jpeg",
+      "category": "detailing",
+      "categoryLabel": "Детейлинг кузова",
+      "title": "Детали кузова BMW",
+      "description": "Боковая часть тёмного автомобиля и состояние наружных поверхностей, крупный ракурс.",
+      "image": "assets/works/detail-7462.webp",
+      "thumbnail": "assets/works/detail-7462-sm.webp"
+    },
+    {
+      "n": "7463",
+      "slug": "detail-7463",
+      "sourcePhoto": "IMG_7463.jpeg",
+      "category": "wheels",
+      "categoryLabel": "Окраска дисков",
+      "title": "Чёрные диски на белой Tesla",
+      "description": "Белая Tesla с колёсными дисками, окрашенными в чёрный цвет — общий вид.",
+      "image": "assets/works/detail-7463.webp",
+      "thumbnail": "assets/works/detail-7463-sm.webp"
+    },
+    {
+      "n": "7464",
+      "slug": "detail-7464",
+      "sourcePhoto": "IMG_7464.jpeg",
+      "category": "wheels",
+      "categoryLabel": "Окраска дисков",
+      "title": "Результат окраски — задний ракурс",
+      "description": "Белая Tesla после изменения цвета колёсных дисков, вид сзади.",
+      "image": "assets/works/detail-7464.webp",
+      "thumbnail": "assets/works/detail-7464-sm.webp"
+    },
+    {
+      "n": "7465",
+      "slug": "detail-7465",
+      "sourcePhoto": "IMG_7465.jpeg",
+      "category": "wheels",
+      "categoryLabel": "Окраска дисков",
+      "title": "Окраска колёсных дисков в чёрный цвет",
+      "description": "Белая Tesla с чёрными колёсными дисками. Цвет изменён с серого на чёрный.",
+      "image": "assets/works/detail-7465.webp",
+      "thumbnail": "assets/works/detail-7465-sm.webp"
+    },
+    {
+      "n": "7468",
+      "slug": "detail-7468",
+      "sourcePhoto": "IMG_7468.jpeg",
+      "category": "detailing",
+      "categoryLabel": "Детейлинг кузова",
+      "title": "Подготовка автомобиля к работам",
+      "description": "Чёрный BMW в студии перед дальнейшей работой с кузовом.",
+      "image": "assets/works/detail-7468.webp",
+      "thumbnail": "assets/works/detail-7468-sm.webp"
+    },
+    {
+      "n": "7469",
+      "slug": "detail-7469",
+      "sourcePhoto": "IMG_7469.jpeg",
+      "category": "studio",
+      "categoryLabel": "В студии",
+      "title": "Мастерская и автомобили в работе",
+      "description": "Рабочая зона с несколькими автомобилями, оборудованием и материалами.",
+      "image": "assets/works/detail-7469.webp",
+      "thumbnail": "assets/works/detail-7469-sm.webp"
+    },
+    {
+      "n": "7470",
+      "slug": "detail-7470",
+      "sourcePhoto": "IMG_7470.jpeg",
+      "category": "bodywork",
+      "categoryLabel": "Кузовные работы",
+      "title": "Разборка передней части BMW",
+      "description": "Чёрный BMW с демонтированными элементами передней части кузова.",
+      "image": "assets/works/detail-7470.webp",
+      "thumbnail": "assets/works/detail-7470-sm.webp"
+    },
+    {
+      "n": "7471",
+      "slug": "detail-7471",
+      "sourcePhoto": "IMG_7471.jpeg",
+      "category": "bodywork",
+      "categoryLabel": "Кузовные работы",
+      "title": "Подготовка передних кузовных элементов",
+      "description": "Передняя часть автомобиля в процессе разборки и подготовки к работам.",
+      "image": "assets/works/detail-7471.webp",
+      "thumbnail": "assets/works/detail-7471-sm.webp"
+    },
+    {
+      "n": "7472",
+      "slug": "detail-7472",
+      "sourcePhoto": "IMG_7472.jpeg",
+      "category": "bodywork",
+      "categoryLabel": "Кузовные работы",
+      "title": "Работа с бампером и передней частью",
+      "description": "Боковой ракурс BMW во время кузовных работ в студии.",
+      "image": "assets/works/detail-7472.webp",
+      "thumbnail": "assets/works/detail-7472-sm.webp"
+    },
     {
       "slug": "studio-7473",
       "sourcePhoto": "IMG_7473.jpeg",
