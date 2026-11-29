@@ -2,7 +2,7 @@
    Uses Chromium with touch and iPhone-like viewports. No production mutations. */
 const {chromium}=require('playwright');
 const fs=require('node:fs');
-const pages=['index.html','services.html','shop.html','projects.html','video.html','contacts.html','privacy.html'];
+const pages=['index.html','services.html','shop.html','projects.html','video.html','contacts.html','privacy.html','admin/index.html'];
 const viewports=[320,375,390,430,768,1024,1440];
 const base='http://127.0.0.1:8765/';
 const errors=[];
@@ -53,6 +53,11 @@ for(const width of viewports){
        assert(await p.locator('#primary-nav').evaluate(n=>getComputedStyle(n).display!=='none'),width+' mobile menu opens');
        await p.locator('.menu-toggle').click();
       }
+    }
+    if(path==='admin/index.html'){
+      assert(await p.locator('#login').count()===1,width+' admin login present');
+      assert(await p.locator('#editor').isHidden(),width+' admin editor hidden without Github auth');
+      assert(await p.locator('input#token[type="password"]').count()===1,width+' admin credential field masked');
     }
     if(path==='services.html')assert(await p.locator('.service-item').count()===14,width+' services 14 items');
     if(path==='projects.html'){
