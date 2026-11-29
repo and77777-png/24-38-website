@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#22252d">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>Панель управления | 24/38</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="admin.css?v=1">
+<script src="app.js?v=1" defer></script>
+</head><body>
+<header class="topbar"><a class="identity" href="../index.html"><span class="mark">24<b>/</b>38</span><span class="identity-text">STUDIO / ПАНЕЛЬ УПРАВЛЕНИЯ</span></a><a class="view" href="../index.html" target="_blank" rel="noopener">Открыть сайт ↗</a></header>
+<main>
+<section class="connect card" id="connect">
+<div class="section-tag">ДОСТУП · GITHUB</div><h1>Управление сайтом <em>24/38</em></h1>
+<p>Фотографии, подписи, категории работ, услуги, главное изображение и телефоны филиалов — без редактирования кода.</p>
+<label for="token">GitHub fine-grained token с правом <strong>Contents: Read and write</strong> только для репозитория <code>and77777-png/24-38-website</code></label>
+<div class="login"><input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" aria-label="GitHub token"><button class="btn primary" id="login" type="button">Подключиться</button></div>
+<p class="help">Токен действует только в открытой вкладке: не отправляется на наш сервер, не попадает в URL, cookie или localStorage. Для нового токена перейдите в <a target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new">настройки GitHub</a>. Никому не пересылайте его в переписке. Доступ на изменение определяется правами GitHub.</p>
+<div class="notice" id="loginStatus" role="status" aria-live="polite"></div>
+</section>
+<section id="editor" hidden>
+<div class="editor-head"><div><div class="section-tag">24/38 / CONTENT STUDIO</div><h1>Панель управления<span class="dot">.</span></h1><p class="small" id="repoInfo">Репозиторий · main</p></div><div class="head-actions"><button id="reload" class="btn subtle" type="button">Обновить</button><button id="logout" class="btn subtle" type="button">Выйти</button></div></div>
+<div class="toolbar" role="tablist" aria-label="Разделы админ-панели">
+<button class="tab active" data-tab="gallery" type="button" role="tab" aria-selected="true">Фотогалерея <span id="photoCount">19</span></button>
+<button class="tab" data-tab="services" type="button" role="tab" aria-selected="false">Услуги</button>
+<button class="tab" data-tab="hero" type="button" role="tab" aria-selected="false">Главная</button>
+<button class="tab" data-tab="contacts" type="button" role="tab" aria-selected="false">Контакты</button>
+</div>
+<section id="gallery" class="panel">
+<div class="panel-intro"><div><h2>Фотографии работ</h2><p>Выбирайте категорию и подпись, отмечайте лучшие фотографии для главной. При загрузке снимки автоматически сжимаются в WebP.</p></div><label class="btn primary upload">+ Добавить фото<input id="files" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden></label></div>
+<div class="list" id="photoList"></div>
+</section>
+<section id="services" class="panel" hidden><div class="panel-intro"><div><h2>Услуги студии</h2><p>Названия и описания обновятся на странице услуг. Порядок соответствует сайту.</p></div><button type="button" class="btn primary" id="addService">+ Услуга</button></div><div class="list" id="serviceList"></div></section>
+<section id="hero" class="panel" hidden><div class="panel-intro"><div><h2>Главная страница</h2><p>Выберите фотографию для первого экрана и измените вводный текст. Видео больше не используется.</p></div></div><div class="card hero-config"><div class="field"><label for="heroSelect">Фоновая фотография</label><select id="heroSelect"></select></div><div id="heroPreview" class="hero-preview" role="img" aria-label="Предпросмотр фотографии"></div><div class="field"><label for="heroLead">Подзаголовок под главным заголовком</label><textarea id="heroLead" rows="3" maxlength="600"></textarea></div></div></section>
+<section id="contacts" class="panel" hidden><div class="panel-intro"><div><h2>Телефоны филиалов</h2><p>Телефоны изменятся во всех семи страницах и на карте. Порядок филиалов сохранится: сначала Алексеева, затем Высотная.</p></div></div><div class="branch-grid"><div class="card field"><h3>01 / Алексеева, 13</h3><label for="phone1">Телефон</label><input id="phone1" type="tel" inputmode="tel" placeholder="+7 (913) 000-00-00"></div><div class="card field"><h3>02 / Высотная, 2, стр. 2</h3><label for="phone2">Телефон</label><input id="phone2" type="tel" inputmode="tel" placeholder="+7 (913) 000-00-00"></div></div><p class="small">Адреса и координаты карты не меняются. Их перенос требует отдельной проверки геолокации.</p></section>
+<div class="publish-bar card"><div><strong id="draftLabel">Нет неопубликованных правок</strong><div class="small">Публикация создаёт один коммит GitHub. Предыдущие версии можно восстановить.</div></div><button id="publish" class="btn primary" type="button" disabled>Опубликовать изменения ↗</button></div>
+<div class="notice" id="status" aria-live="polite" role="status"></div>
+</section>
+</main>
+<footer>24/38 · Красноярск · Файлы и изменения хранятся в вашем GitHub-репозитории.</footer>
+</body></html>
