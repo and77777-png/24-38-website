@@ -31,6 +31,7 @@ for(const width of viewports){
     assert(metrics.scroll<=width+2,width+' '+path+' no horizontal overflow '+metrics.scroll+'/'+width);
     assert(metrics.mainVisible,width+' '+path+' main visible');
     if(path==='index.html'){
+      await p.locator('.hero-photo-layer img').evaluate(img=>img.decode()).catch(()=>{});
       const heroPhoto=await p.evaluate(()=>{
         const hero=document.querySelector('.hero'),picture=document.querySelector('.hero-photo-layer img');
         const frame=picture?.getBoundingClientRect(),container=hero?.getBoundingClientRect();
