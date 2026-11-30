@@ -327,3 +327,8 @@ body{background:linear-gradient(155deg,#303640 0%,#252a32 46%,#333a44 100%) fixe
 @media(max-width:700px){.portfolio-service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.portfolio-service-copy{padding:13px}.portfolio-service-copy h3{font-size:14px}.portfolio-service-copy p{font-size:11px}}
 @media(max-width:390px){.portfolio-service-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.portfolio-service-card{transition:none!important;transform:none!important}}
+
+/* Service directory is deliberately text-only: gallery images are not repeated. */
+.portfolio-service-noimage{height:44px;position:relative;background:linear-gradient(90deg,#3a3548,#343b45)}
+.portfolio-service-noimage .portfolio-service-counter{top:8px;left:15px}
+.portfolio-service-copy{min-height:113px}
