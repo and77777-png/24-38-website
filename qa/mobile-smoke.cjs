@@ -78,6 +78,10 @@ for(const width of viewports){
       assert(await p.locator('.works-card:visible').count()===1,width+' tint filter shows 1');
       await p.locator('[data-work-filter="all"]').click();
       assert(await p.locator('.works-card--photo-only').count()===3,width+' three photos without captions');
+      assert(await p.locator('[data-work-filter="studio"]').count()===0,width+' no studio category');
+      assert(await p.locator('.portfolio-service-card').count()===12,width+' 12 illustrated service directions');
+      assert(await p.locator('.portfolio-service-card').filter({hasText:'Окраска колёсных дисков'}).count()===1,width+' wheels service direction');
+
       await p.locator('[data-work-open]').first().click();
       assert(await p.locator('.works-lightbox').isVisible(),width+' lightbox opens');
       await p.keyboard.press('Escape');
