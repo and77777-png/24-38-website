@@ -248,11 +248,11 @@
     const buttons='<button class="works-filter active" type="button" data-work-filter="all" aria-pressed="true">ВСЕ РАБОТЫ</button>'+
       list.map(code=>'<button class="works-filter" type="button" data-work-filter="'+esc(code)+'" aria-pressed="false">'+esc(categories[code]||code).toUpperCase()+'</button>').join('');
     const cards=items.map((item,i)=>{
-      const title=esc(item.title),desc=esc(item.description),id=cardId(item);
-      return '<article class="works-card" id="'+id+'" data-work-category="'+esc(item.category)+'">'+
-        '<button type="button" class="works-image-button" data-work-open="'+i+'" aria-label="Открыть фотографию: '+title+'">'+
-        '<img src="'+esc(item.image)+'" srcset="'+esc(item.thumbnail)+' 380w, '+esc(item.image)+' 900w" sizes="(max-width: 620px) calc(100vw - 34px), (max-width: 900px) 48vw, 31vw" alt="'+title+'. '+desc+'" loading="lazy" decoding="async" width="'+(item.width||900)+'" height="'+(item.height||1600)+'">'+
-        '<span class="works-zoom" aria-hidden="true">↗</span></button><div class="works-card-info"><span class="works-category">'+esc(item.categoryLabel||categories[item.category]||'Работа')+'</span><h3>'+title+'</h3><p>'+desc+'</p></div></article>';
+      const title=esc(item.title||''),desc=esc(item.description||''),id=cardId(item),hasTitle=Boolean(String(item.title||'').trim());
+      return '<article class="works-card'+(hasTitle?'':' works-card--photo-only')+'" id="'+id+'" data-work-category="'+esc(item.category)+'">'+
+        '<button type="button" class="works-image-button" data-work-open="'+i+'" aria-label="Открыть фотографию: '+(title||'автомобиля в студии')+'">'+
+        '<img src="'+esc(item.image)+'" srcset="'+esc(item.thumbnail)+' 380w, '+esc(item.image)+' 900w" sizes="(max-width: 620px) calc(100vw - 34px), (max-width: 900px) 48vw, 31vw" alt="'+(title?title+'. '+desc:'Автомобиль в студии 24/38')+'" loading="lazy" decoding="async" width="'+(item.width||900)+'" height="'+(item.height||1600)+'">'+
+        '<span class="works-zoom" aria-hidden="true">↗</span></button>'+(hasTitle?'<div class="works-card-info"><span class="works-category">'+esc(item.categoryLabel||categories[item.category]||'Работа')+'</span><h3>'+title+'</h3><p>'+desc+'</p></div>':'')+'</article>';
     }).join('');
     let page=docs['projects.html'].content;
     const filterOpen='<div class="works-filters" role="group" aria-label="Фильтр фотографий работ">';
@@ -277,8 +277,8 @@
     const heroText=/(<h1>СТУДИЯ<br>ОКЛЕЙКИ И<br><strong>ДЕТЕЙЛИНГА<\/strong><\/h1><p>)[\s\S]*?(<\/p>)/;
     if(!heroText.test(html))throw Error('Не найден текст главной страницы.');
     html=html.replace(heroText,(_,before,after)=>before+esc(draft.settings.heroLead)+after);
-    const featured=draft.settings.featured.map(slug=>draft.manifest.items.find(x=>x.slug===slug)).filter(Boolean).slice(0,3);
-    draft.manifest.items.forEach(item=>{if(featured.length<3&&!featured.includes(item))featured.push(item);});
+    const featured=draft.settings.featured.map(slug=>draft.manifest.items.find(x=>x.slug===slug)).filter(item=>item&&String(item.title||'').trim()).slice(0,3);
+    draft.manifest.items.forEach(item=>{if(featured.length<3&&!featured.includes(item)&&String(item.title||'').trim())featured.push(item);});
     const homeGrid=featured.map(item=>
       '<a class="works-home-card" href="projects.html#'+cardId(item)+'"><img src="'+esc(item.image)+'" srcset="'+esc(item.thumbnail)+' 380w, '+esc(item.image)+' 900w" sizes="(max-width: 620px) calc(100vw - 34px), (max-width: 900px) 47vw, 33vw" width="'+(item.width||900)+'" height="'+(item.height||1600)+'" loading="lazy" decoding="async" alt="'+esc(item.title)+'"><div class="works-home-card-body"><span>'+esc(item.categoryLabel||categories[item.category])+'</span><h3>'+esc(item.title)+'</h3><span class="works-home-arrow" aria-hidden="true">↗</span></div></a>'
     ).join('');
@@ -315,7 +315,7 @@
     if(!window.confirm('Опубликовать изменения на GitHub Pages? Предыдущие версии сохранятся в истории GitHub.'))return;
     let before={},files={},originalPhones,newPhones;
     try{
-      if(draft.manifest.items.some(x=>!x.title.trim()||!x.description.trim()))throw Error('Заполните названия и подписи всех фотографий.');
+      // Photos may intentionally be displayed without a title or caption.
       if(draft.services.some(x=>!x.title.trim()||!x.description.trim()))throw Error('У каждой услуги должны быть название и описание.');
       if(!draft.settings.heroLead.trim())throw Error('Укажите подзаголовок главной страницы.');
       originalPhones=existingPhones(docs['assets/map.js'].content);

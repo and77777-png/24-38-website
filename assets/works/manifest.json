@@ -1,15 +1,15 @@
 {
   "brand": "24/38",
   "status": "published",
-  "note": "19 предоставленных фотографий опубликованы в assets/works/ — полноразмерные WebP и уменьшенные версии для телефонов. На фотографиях с номерными знаками номера размыты. Не выдумываем марку плёнки, выполненные услуги или количество заказов.",
+  "note": "В портфолио 12 реальных фотографий работ и процессов студии 24/38.",
   "items": [
     {
       "slug": "studio-7473",
       "sourcePhoto": "IMG_7473.jpeg",
       "category": "studio",
       "categoryLabel": "Рабочая зона",
-      "title": "Подготовка автомобиля в студии",
-      "description": "Автомобиль в рабочей зоне во время обслуживания.",
+      "title": "",
+      "description": "",
       "image": "assets/works/studio-7473.webp",
       "thumbnail": "assets/works/studio-7473-sm.webp",
       "privacy": "На фотографиях с читаемыми регистрационными знаками номера размыты."
@@ -19,8 +19,8 @@
       "sourcePhoto": "IMG_7474.jpeg",
       "category": "studio",
       "categoryLabel": "Рабочая зона",
-      "title": "Рабочее пространство 24/38",
-      "description": "Автомобили и оборудование в рабочей зоне детейлинга.",
+      "title": "",
+      "description": "",
       "image": "assets/works/studio-7474.webp",
       "thumbnail": "assets/works/studio-7474-sm.webp",
       "privacy": "На фотографиях с читаемыми регистрационными знаками номера размыты."
@@ -63,54 +63,21 @@
       "sourcePhoto": "IMG_7478.jpeg",
       "category": "studio",
       "categoryLabel": "В студии",
-      "title": "Белый кроссовер в студии",
-      "description": "Общий вид автомобиля в рабочем помещении.",
+      "title": "",
+      "description": "",
       "image": "assets/works/studio-7478.webp",
       "thumbnail": "assets/works/studio-7478-sm.webp",
       "privacy": "На фотографиях с читаемыми регистрационными знаками номера размыты."
     },
     {
-      "slug": "studio-7479",
-      "sourcePhoto": "IMG_7479.jpeg",
-      "category": "studio",
-      "categoryLabel": "В студии",
-      "title": "Автомобили в мастерской",
-      "description": "Рабочая зона студии и автомобили на обслуживании.",
-      "image": "assets/works/studio-7479.webp",
-      "thumbnail": "assets/works/studio-7479-sm.webp",
-      "privacy": "На фотографиях с читаемыми регистрационными знаками номера размыты."
-    },
-    {
       "slug": "studio-7480",
       "sourcePhoto": "IMG_7480.jpeg",
-      "category": "studio",
-      "categoryLabel": "Детали автомобиля",
-      "title": "Задняя часть белого кроссовера",
-      "description": "Форма кузова и задний фонарь — крупный ракурс.",
+      "category": "tint",
+      "categoryLabel": "Тонировка оптики",
+      "title": "Тонировка задней оптики",
+      "description": "Тонировка задних фонарей белого кроссовера.",
       "image": "assets/works/studio-7480.webp",
       "thumbnail": "assets/works/studio-7480-sm.webp",
-      "privacy": "На фотографиях с читаемыми регистрационными знаками номера размыты."
-    },
-    {
-      "slug": "studio-7481",
-      "sourcePhoto": "IMG_7481.jpeg",
-      "category": "studio",
-      "categoryLabel": "Детали автомобиля",
-      "title": "Задняя оптика кроссовера",
-      "description": "Крупный план задней светотехники и кузовных элементов.",
-      "image": "assets/works/studio-7481.webp",
-      "thumbnail": "assets/works/studio-7481-sm.webp",
-      "privacy": "На фотографиях с читаемыми регистрационными знаками номера размыты."
-    },
-    {
-      "slug": "studio-7482",
-      "sourcePhoto": "IMG_7482.jpeg",
-      "category": "studio",
-      "categoryLabel": "Детали автомобиля",
-      "title": "Детали кузова — задний ракурс",
-      "description": "Поверхности кузова и задняя светотехника автомобиля.",
-      "image": "assets/works/studio-7482.webp",
-      "thumbnail": "assets/works/studio-7482-sm.webp",
       "privacy": "На фотографиях с читаемыми регистрационными знаками номера размыты."
     },
     {
@@ -144,52 +111,12 @@
       "thumbnail": "assets/works/vw-white-emblem-sm.webp"
     },
     {
-      "slug": "mirror-ppf-side",
-      "sourcePhoto": 4,
-      "category": "ppf",
-      "categoryLabel": "Защита деталей",
-      "title": "Защита бокового зеркала",
-      "description": "Нанесение защитной плёнки на боковое зеркало.",
-      "image": "assets/works/mirror-ppf-side.webp",
-      "thumbnail": "assets/works/mirror-ppf-side-sm.webp"
-    },
-    {
-      "slug": "vw-red-emblem",
-      "sourcePhoto": 2,
-      "category": "styling",
-      "categoryLabel": "Детали и стайлинг",
-      "title": "Эмблема с красной подсветкой",
-      "description": "Крупный план детали автомобиля с красным световым акцентом.",
-      "image": "assets/works/vw-red-emblem.webp",
-      "thumbnail": "assets/works/vw-red-emblem-sm.webp"
-    },
-    {
-      "slug": "mirror-ppf-closeup",
-      "sourcePhoto": 6,
-      "category": "ppf",
-      "categoryLabel": "Защита деталей",
-      "title": "Оклейка зеркала на сложных изгибах",
-      "description": "Работа с плёнкой на изгибе корпуса зеркала.",
-      "image": "assets/works/mirror-ppf-closeup.webp",
-      "thumbnail": "assets/works/mirror-ppf-closeup-sm.webp"
-    },
-    {
-      "slug": "ppf-detail-application",
-      "sourcePhoto": 1,
-      "category": "ppf",
-      "categoryLabel": "Защита кузова",
-      "title": "Монтаж защитной плёнки",
-      "description": "Мастер выравнивает прозрачную плёнку на элементе кузова.",
-      "image": "assets/works/ppf-detail-application.webp",
-      "thumbnail": "assets/works/ppf-detail-application-sm.webp"
-    },
-    {
       "slug": "front-light-detail",
       "sourcePhoto": 8,
       "category": "optics",
       "categoryLabel": "Оптика",
-      "title": "Детали автомобильной оптики",
-      "description": "Крупный план передней фары.",
+      "title": "Бронировка передней оптики",
+      "description": "Защита передней фары автомобиля плёнкой.",
       "image": "assets/works/front-light-detail.webp",
       "thumbnail": "assets/works/front-light-detail-sm.webp"
     },
@@ -198,8 +125,8 @@
       "sourcePhoto": 5,
       "category": "ppf",
       "categoryLabel": "Защита деталей",
-      "title": "Точная оклейка корпуса зеркала",
-      "description": "Мастер разглаживает защитную плёнку на боковом зеркале.",
+      "title": "Оклейка кузова",
+      "description": "Нанесение защитной плёнки на элементы автомобиля.",
       "image": "assets/works/mirror-ppf-master.webp",
       "thumbnail": "assets/works/mirror-ppf-master-sm.webp"
     }

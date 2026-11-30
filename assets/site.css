@@ -303,3 +303,7 @@ body{background:linear-gradient(155deg,#303640 0%,#252a32 46%,#333a44 100%) fixe
 .hero-photo.hero-photo-layer::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(14,18,26,.83),rgba(14,18,26,.52) 34%,rgba(14,18,26,.13) 75%),linear-gradient(0deg,rgba(14,18,26,.34),transparent 27%)}
 @media(max-width:920px){.hero-photo.hero-photo-layer img{object-position:54% 44%}}
 @media(max-width:600px){.hero-photo.hero-photo-layer{inset:0!important;top:0!important;bottom:0!important;height:100%!important}.hero-photo.hero-photo-layer img{object-position:50% 43%;filter:brightness(.75) contrast(1.08)}.hero-photo.hero-photo-layer::after{background:linear-gradient(180deg,rgba(14,18,26,.75) 0%,rgba(14,18,26,.42) 35%,rgba(14,18,26,.15) 67%,rgba(14,18,26,.69) 100%)}.hero-buttons{margin-top:26px!important}}
+
+/* Caption-free photos use the full height of the portfolio card. */
+.works-card--photo-only .works-image-button{height:100%;min-height:clamp(290px,37vw,480px)}
+@media(max-width:620px){.works-card--photo-only .works-image-button{min-height:385px}}
