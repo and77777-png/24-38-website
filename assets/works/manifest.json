@@ -6,8 +6,8 @@
     {
       "slug": "studio-7473",
       "sourcePhoto": "IMG_7473.jpeg",
-      "category": "studio",
-      "categoryLabel": "Рабочая зона",
+      "category": "ceramic",
+      "categoryLabel": "Нанокерамика",
       "title": "",
       "description": "",
       "image": "assets/works/studio-7473.webp",
@@ -17,8 +17,8 @@
     {
       "slug": "studio-7474",
       "sourcePhoto": "IMG_7474.jpeg",
-      "category": "studio",
-      "categoryLabel": "Рабочая зона",
+      "category": "polish",
+      "categoryLabel": "Полировка кузова",
       "title": "",
       "description": "",
       "image": "assets/works/studio-7474.webp",
@@ -61,8 +61,8 @@
     {
       "slug": "studio-7478",
       "sourcePhoto": "IMG_7478.jpeg",
-      "category": "studio",
-      "categoryLabel": "В студии",
+      "category": "restoration",
+      "categoryLabel": "Реставрация ЛКП",
       "title": "",
       "description": "",
       "image": "assets/works/studio-7478.webp",
@@ -103,8 +103,8 @@
     {
       "slug": "vw-white-emblem",
       "sourcePhoto": 3,
-      "category": "styling",
-      "categoryLabel": "Детали и стайлинг",
+      "category": "ppf",
+      "categoryLabel": "Защита кузова",
       "title": "Оклейка зон риска",
       "description": "Крупный план детали передней части автомобиля.",
       "image": "assets/works/vw-white-emblem.webp",
