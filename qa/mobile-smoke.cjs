@@ -69,11 +69,13 @@ for(const width of viewports){
        return a.map(i=>({ok:i.naturalWidth>0,url:i.currentSrc}))
       });
       assert(images.every(i=>i.ok),width+' portfolio images load '+images.filter(i=>!i.ok).length+' missing');
-      await p.locator('[data-work-filter="styling"]').click();
+      await p.locator('[data-work-filter="ppf"]').click();
       const visible=await p.locator('.works-card:visible').count();
-      assert(visible===1,width+' styling filter shows 1');
-      await p.locator('[data-work-filter="studio"]').click();
-      assert(await p.locator('.works-card:visible').count()===3,width+' studio filter shows 3');
+      assert(visible===7,width+' protection film filter shows 7');
+      await p.locator('[data-work-filter="ceramic"]').click();
+      assert(await p.locator('.works-card:visible').count()===1,width+' ceramic filter shows 1');
+      await p.locator('[data-work-filter="polish"]').click();
+      assert(await p.locator('.works-card:visible').count()===1,width+' polish filter shows 1');
       await p.locator('[data-work-filter="tint"]').click();
       assert(await p.locator('.works-card:visible').count()===1,width+' tint filter shows 1');
       await p.locator('[data-work-filter="all"]').click();
