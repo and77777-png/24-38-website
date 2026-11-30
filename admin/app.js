@@ -6,7 +6,7 @@
   const MAIN = 'main';
   const docPaths = ['index.html','projects.html','services.html','shop.html','video.html','contacts.html','privacy.html','assets/map.js','assets/works/manifest.json','assets/admin-settings.json'];
   const htmlPaths = docPaths.filter(x=>x.endsWith('.html'));
-  const categories = {ppf:'Бронеплёнка',wheels:'Окраска дисков',bodywork:'Кузовные работы',detailing:'Детейлинг кузова',tint:'Тонировка',styling:'Стайлинг',optics:'Оптика',studio:'Студия'};
+  const categories = {ppf:'Бронеплёнка',ceramic:'Нанокерамика',polish:'Полировка кузова',restoration:'Реставрация ЛКП',glass:'Полировка стёкол',tint:'Тонировка',optics:'Оптика',wheels:'Окраска дисков',bodywork:'Кузовные работы',detailing:'Детейлинг кузова',glassrepair:'Ремонт стёкол',soundproof:'Шумоизоляция',pdr:'Удаление вмятин',anticorrosion:'Антикоррозийная обработка'};
   const $ = id => document.getElementById(id);
   const esc = value => String(value ?? '').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const bytes = data => new TextEncoder().encode(data);
@@ -226,7 +226,7 @@
         if(file.size>16*1024*1024)throw Error('Фото '+file.name+' больше 16 МБ. Уменьшите файл.');
         const large=await convert(file,1600,.82),small=await convert(file,480,.72);
         const slug='custom-'+crypto.randomUUID().slice(0,12);
-        const entry={slug,sourcePhoto:file.name,category:'studio',categoryLabel:'Студия',
+        const entry={slug,sourcePhoto:file.name,category:'detailing',categoryLabel:'Детейлинг кузова',
           title:file.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').slice(0,100),
           description:'Фотография выполненной работы студии 24/38.',
           image:'assets/works/'+slug+'.webp',thumbnail:'assets/works/'+slug+'-sm.webp',
@@ -244,7 +244,7 @@
     if(!draft.manifest.items.length)throw Error('Фотогалерея не может быть пустой.');
     const items=draft.manifest.items;
     const codes=[...new Set(items.map(x=>x.category))];
-    const list=['ppf','wheels','bodywork','detailing','tint','styling','optics','studio',...codes].filter((x,i,a)=>a.indexOf(x)===i&&codes.includes(x));
+    const list=['ppf','ceramic','polish','restoration','glass','tint','optics','wheels','bodywork','detailing','glassrepair','soundproof','pdr','anticorrosion',...codes].filter((x,i,a)=>a.indexOf(x)===i&&codes.includes(x));
     const buttons='<button class="works-filter active" type="button" data-work-filter="all" aria-pressed="true">ВСЕ РАБОТЫ</button>'+
       list.map(code=>'<button class="works-filter" type="button" data-work-filter="'+esc(code)+'" aria-pressed="false">'+esc(categories[code]||code).toUpperCase()+'</button>').join('');
     const cards=items.map((item,i)=>{
