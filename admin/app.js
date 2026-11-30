@@ -119,7 +119,7 @@
     if(!Array.isArray(manifest.categories))manifest.categories=[];
     for(const item of manifest.items){
       if(!manifest.categories.some(c=>c.id===item.category))
-        manifest.categories.push({id:item.category,name:item.categoryLabel||categories[item.category]||item.category,coverSlug:''});
+        manifest.categories.push({id:item.category,name:categoryName(item.category)||item.category,coverSlug:''});
     }
     for(const cat of manifest.categories){cat.name=String(cat.name||'').trim()||cat.id;cat.coverSlug=String(cat.coverSlug||'');}
     for(const item of manifest.items)item.categoryLabel=manifest.categories.find(c=>c.id===item.category)?.name||item.categoryLabel;
@@ -255,7 +255,7 @@
       if(event.target.checked && !draft.settings.featured.includes(entry.slug))draft.settings.featured.push(entry.slug);
       if(!event.target.checked)draft.settings.featured=draft.settings.featured.filter(x=>x!==entry.slug);
     } else if(field==='category'){
-      entry.category=event.target.value;entry.categoryLabel=categories[entry.category];
+      entry.category=event.target.value;entry.categoryLabel=categoryName(entry.category);renderCategories();
     } else if(field==='title'||field==='description'){
       entry[field]=event.target.value;
     } else return;
@@ -271,7 +271,7 @@
       if(type==='photo'){
         draft.settings.featured=draft.settings.featured.filter(x=>x!==entry.slug);
         if(draft.settings.heroImage===entry.image)draft.settings.heroImage=arr[0]?.image||'';
-        newImages.delete(entry.slug);renderPhotos();renderHero();
+        newImages.delete(entry.slug);renderPhotos();renderCategories();renderHero();
       }else renderServices();
       markDirty();return;
     }
@@ -301,7 +301,8 @@
         if(file.size>16*1024*1024)throw Error('Фото '+file.name+' больше 16 МБ. Уменьшите файл.');
         const large=await convert(file,1600,.82),small=await convert(file,480,.72);
         const slug='custom-'+crypto.randomUUID().slice(0,12);
-        const entry={slug,sourcePhoto:file.name,category:'detailing',categoryLabel:'Детейлинг кузова',
+        const chosen=draft.manifest.categories[0]||{id:'detailing',name:'Детейлинг кузова'};
+        const entry={slug,sourcePhoto:file.name,category:chosen.id,categoryLabel:chosen.name,
           title:file.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').slice(0,100),
           description:'Фотография выполненной работы студии 24/38.',
           image:'assets/works/'+slug+'.webp',thumbnail:'assets/works/'+slug+'-sm.webp',
@@ -310,7 +311,7 @@
         newImages.set(slug,{large:large.blob,small:small.blob,preview});
         draft.manifest.items.unshift(entry);
       }
-      renderPhotos();renderHero();markDirty();
+      renderPhotos();renderCategories();renderHero();markDirty();
       notice('status','Фото подготовлены. Укажите названия работ и категории, затем нажмите «Опубликовать».');
     }catch(e){notice('status',e.message,true);}
     finally{$('files').value='';}
@@ -394,6 +395,9 @@
       if(!draft.settings.heroLead.trim())throw Error('Укажите подзаголовок главной страницы.');
       originalPhones=existingPhones(docs['assets/map.js'].content);
       newPhones=draft.phones.map(matchPhone);
+      if(!draft.manifest.categories.length)throw Error('Создайте хотя бы одну категорию.');
+      if(draft.manifest.categories.some(c=>!c.name.trim()))throw Error('Заполните названия всех альбомов.');
+      if(draft.manifest.items.some(item=>!draft.manifest.categories.some(c=>c.id===item.category)))throw Error('У фотографии выбран отсутствующий альбом.');
       files['index.html']=renderHomepage();
       files['projects.html']=renderPortfolio();
       files['services.html']=renderServicesPage();
@@ -468,6 +472,9 @@
     document.querySelectorAll('[data-tab]').forEach(btn=>{const active=button===btn;btn.classList.toggle('active',active);btn.setAttribute('aria-selected',String(active));});
     document.querySelectorAll('.panel').forEach(panel=>panel.hidden=panel.id!==button.dataset.tab);
   }));
+  $('addCategory').addEventListener('click',addCategory);
+  $('categoryList').addEventListener('click',categoryAction);
+  $('categoryList').addEventListener('change',categoryChange);
   $('photoList').addEventListener('input',e=>applyListChanges('photo',e));
   $('photoList').addEventListener('change',e=>applyListChanges('photo',e));
   $('photoList').addEventListener('click',e=>listAction('photo',e));
