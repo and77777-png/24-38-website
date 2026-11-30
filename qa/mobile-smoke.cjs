@@ -61,23 +61,31 @@ for(const width of viewports){
     }
     if(path==='services.html')assert(await p.locator('.service-item').count()===14,width+' services 14 items');
     if(path==='projects.html'){
-      assert(await p.locator('.works-card').count()===12,width+' 12 service photo cards');
-      await p.evaluate(()=>document.querySelectorAll('.works-card img').forEach(i=>i.loading='eager'));
-      await p.waitForTimeout(450);
-      const imgs=await p.locator('.works-card img').evaluateAll(async list=>{
+      await p.locator('.works-album').first().waitFor({timeout:12000});
+      const manifest=JSON.parse(fs.readFileSync('assets/works/manifest.json','utf8'));
+      const categories=new Set(manifest.items.map(item=>item.category));
+      const albumCount=await p.locator('.works-album').count();
+      assert(albumCount===categories.size,width+' albums match populated categories '+albumCount+'/'+categories.size);
+      assert(await p.locator('.works-card-info h3').count()===categories.size,width+' one title per category');
+      await p.evaluate(()=>document.querySelectorAll('.works-album img').forEach(i=>i.loading='eager'));
+      const images=await p.locator('.works-album img').evaluateAll(async list=>{
         await Promise.all(list.map(i=>i.decode().catch(()=>{})));
         return list.map(i=>({src:i.getAttribute('src'),ok:i.naturalWidth>0}));
       });
-      assert(imgs.every(i=>i.ok),width+' images load '+imgs.filter(i=>!i.ok).length+' missing');
-      assert(new Set(imgs.map(i=>i.src)).size===12,width+' 12 unique service photos');
-      assert(await p.locator('.works-card-info h3').count()===12,width+' 12 service names');
+      assert(images.every(i=>i.ok),width+' album cover images load '+images.filter(i=>!i.ok).length+' missing');
+      assert(await p.locator('#album-wheels h3').textContent()==='Окраска колёсных дисков',width+' wheel painting album exists');
+      assert(await p.locator('#album-restoration').count()===1,width+' undecided LKP category retained');
+      assert(await p.locator('#album-soundproof').count()===0,width+' removed soundproof album hidden');
       assert(await p.locator('[data-work-filter="studio"]').count()===0,width+' studio filter removed');
-      assert(await p.locator('.portfolio-service-card').count()===0,width+' no duplicate services section');
-      assert(await p.locator('#work-new-7465 h3').textContent()==='Окраска колёсных дисков',width+' Tesla wheel paint');
-      await p.locator('[data-work-open]').first().click();
-      assert(await p.locator('.works-lightbox').isVisible(),width+' lightbox opens');
+      await p.locator('.works-album-open').first().click();
+      assert(await p.locator('.works-collection').isVisible(),width+' category gallery opens');
+      assert(await p.locator('.works-collection-photo').count()>=1,width+' gallery contains photographs');
+      await p.locator('.works-collection-photo').first().click();
+      assert(await p.locator('.works-lightbox').isVisible(),width+' full photo opens');
       await p.keyboard.press('Escape');
-      assert(await p.locator('.works-lightbox').isHidden(),width+' lightbox closes');
+      assert(await p.locator('.works-lightbox').isHidden(),width+' full photo closes');
+      await p.keyboard.press('Escape');
+      assert(await p.locator('.works-collection').isHidden(),width+' category gallery closes');
       if(width===390||width===1440)await p.screenshot({path:'qa-results/portfolio-'+width+'.png',fullPage:false});
     }
     if(path==='shop.html'){
