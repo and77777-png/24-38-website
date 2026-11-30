@@ -91,7 +91,7 @@
     try{
       const fetched=await Promise.all(docPaths.map(fetchDocument));
       docs=Object.fromEntries(docPaths.map((p,i)=>[p,fetched[i]]));
-      const manifest=JSON.parse(docs['assets/works/manifest.json'].content);
+      const manifest=normalizeManifest(JSON.parse(docs['assets/works/manifest.json'].content));
       if(!Array.isArray(manifest.items))throw Error('Неизвестный формат фотогалереи.');
       const initialSettings=settingsFromSite(docs['index.html'].content,manifest);
       const saved=docs['assets/admin-settings.json'].content?JSON.parse(docs['assets/admin-settings.json'].content):{};
@@ -114,10 +114,22 @@
     $('draftLabel').textContent=dirty?'Есть неопубликованные изменения':'Нет неопубликованных правок';
   }
   function clearPreviews(){previews.forEach(URL.revokeObjectURL);previews.clear();}
-  function categoryOptions(selected){
-    return Object.entries(categories).map(([key,label])=>'<option value="'+key+'"'+(selected===key?' selected':'')+'>'+esc(label)+'</option>').join('');
+  function normalizeManifest(manifest){
+    if(!Array.isArray(manifest.items))throw Error('Неизвестный формат галереи.');
+    if(!Array.isArray(manifest.categories))manifest.categories=[];
+    for(const item of manifest.items){
+      if(!manifest.categories.some(c=>c.id===item.category))
+        manifest.categories.push({id:item.category,name:categoryName(item.category)||item.category,coverSlug:''});
+    }
+    for(const cat of manifest.categories){cat.name=String(cat.name||'').trim()||cat.id;cat.coverSlug=String(cat.coverSlug||'');}
+    for(const item of manifest.items)item.categoryLabel=manifest.categories.find(c=>c.id===item.category)?.name||item.categoryLabel;
+    return manifest;
   }
-  function renderAll(){renderPhotos();renderServices();renderHero();renderContacts();}
+  function categoryName(id){return draft.manifest.categories.find(c=>c.id===id)?.name||categories[id]||id;}
+  function categoryOptions(selected){
+    return draft.manifest.categories.map(cat=>'<option value="'+esc(cat.id)+'"'+(selected===cat.id?' selected':'')+'>'+esc(cat.name)+'</option>').join('');
+  }
+  function renderAll(){renderPhotos();renderCategories();renderServices();renderHero();renderContacts();}
   function renderPhotos(){
     const items=draft.manifest.items;
     $('photoCount').textContent=String(items.length);
@@ -138,6 +150,73 @@
       fragment.appendChild(el);
     });
     $('photoList').replaceChildren(fragment);
+  }
+  function renderCategories(){
+    const cats=draft.manifest.categories;
+    $('categoryCount').textContent=String(cats.length);
+    const picker=$('uploadCategory'),selected=picker.value;
+    picker.replaceChildren();
+    for(const cat of cats){const option=document.createElement('option');option.value=cat.id;option.textContent=cat.name;picker.append(option);}
+    if(cats.some(cat=>cat.id===selected))picker.value=selected;
+    const fragment=document.createDocumentFragment();
+    cats.forEach((cat,index)=>{
+      const assigned=draft.manifest.items.filter(item=>item.category===cat.id);
+      const cover=assigned.find(item=>item.slug===cat.coverSlug)||assigned[0];
+      const preview=cover?(newImages.get(cover.slug)?.preview||'../'+cover.thumbnail):'';
+      const el=document.createElement('article');el.className='item album-item';el.dataset.index=index;
+      const options='<option value="">Автоматически: первое фото</option>'+assigned.map(item=>
+        '<option value="'+esc(item.slug)+'"'+(cat.coverSlug===item.slug?' selected':'')+'>'+esc(item.title||item.sourcePhoto||'Фото')+'</option>'
+      ).join('');
+      el.innerHTML=(preview?'<img class="item-photo" src="'+esc(preview)+'" alt="" loading="lazy">':'<div class="album-placeholder">Пока без фото</div>')+
+        '<div class="item-fields"><div class="field"><label>Название альбома</label><input data-category-field="name" maxlength="80" value="'+esc(cat.name)+'"></div>'+
+        '<div class="field"><label>Обложка</label><select data-category-field="coverSlug">'+options+'</select></div>'+
+        '<p class="small">'+assigned.length+' фото · ID: '+esc(cat.id)+'</p>'+
+        '<div class="item-actions"><button type="button" data-category-move="up" class="iconbtn">↑ Выше</button>'+
+        '<button type="button" data-category-move="down" class="iconbtn">↓ Ниже</button>'+
+        '<button type="button" data-category-delete class="iconbtn remove">Удалить папку</button></div></div>';
+      fragment.appendChild(el);
+    });
+    $('categoryList').replaceChildren(fragment);
+  }
+  function categoryAction(event){
+    const row=event.target.closest('[data-index]');if(!row)return;
+    const index=Number(row.dataset.index),cats=draft.manifest.categories,cat=cats[index];if(!cat)return;
+    if(event.target.closest('[data-category-delete]')){
+      if(draft.manifest.items.some(item=>item.category===cat.id)){
+        notice('status','Сначала перенесите фотографии из «'+cat.name+'» в другой альбом.',true);return;
+      }
+      if(!window.confirm('Удалить пустой альбом «'+cat.name+'»?'))return;
+      cats.splice(index,1);renderCategories();renderPhotos();markDirty();return;
+    }
+    const dir=event.target.closest('[data-category-move]')?.dataset.categoryMove;
+    if(dir){const to=dir==='up'?index-1:index+1;
+      if(to>=0&&to<cats.length){[cats[index],cats[to]]=[cats[to],cats[index]];renderCategories();renderPhotos();markDirty();}
+    }
+  }
+  function categoryChange(event){
+    const row=event.target.closest('[data-index]');if(!row)return;
+    const cat=draft.manifest.categories[Number(row.dataset.index)];if(!cat)return;
+    const field=event.target.dataset.categoryField;
+    if(field==='name'){
+      const name=event.target.value.trim();
+      if(!name){event.target.value=cat.name;notice('status','Название категории не может быть пустым.',true);return;}
+      if(draft.manifest.categories.some(other=>other.id!==cat.id&&other.name.toLocaleLowerCase('ru')===name.toLocaleLowerCase('ru'))){
+        event.target.value=cat.name;notice('status','Такое название категории уже существует.',true);return;
+      }
+      cat.name=name;
+      draft.manifest.items.filter(item=>item.category===cat.id).forEach(item=>item.categoryLabel=name);
+      renderPhotos();
+    }else if(field==='coverSlug')cat.coverSlug=event.target.value;
+    else return;
+    renderCategories();markDirty();
+  }
+  function addCategory(){
+    if(draft.manifest.categories.length>=100){notice('status','Не более 100 категорий.',true);return;}
+    const cats=draft.manifest.categories;let name='Новая категория',i=2;
+    while(cats.some(x=>x.name.toLocaleLowerCase('ru')===name.toLocaleLowerCase('ru')))name='Новая категория '+i++;
+    cats.push({id:'album-'+crypto.randomUUID().slice(0,10),name,coverSlug:''});
+    renderCategories();renderPhotos();markDirty();
+    notice('status','Альбом создан. Переименуйте его и добавьте фотографии во вкладке «Фотогалерея».');
   }
   function renderServices(){
     const fragment=document.createDocumentFragment();
@@ -180,7 +259,7 @@
       if(event.target.checked && !draft.settings.featured.includes(entry.slug))draft.settings.featured.push(entry.slug);
       if(!event.target.checked)draft.settings.featured=draft.settings.featured.filter(x=>x!==entry.slug);
     } else if(field==='category'){
-      entry.category=event.target.value;entry.categoryLabel=categories[entry.category];
+      entry.category=event.target.value;entry.categoryLabel=categoryName(entry.category);renderCategories();
     } else if(field==='title'||field==='description'){
       entry[field]=event.target.value;
     } else return;
@@ -196,7 +275,7 @@
       if(type==='photo'){
         draft.settings.featured=draft.settings.featured.filter(x=>x!==entry.slug);
         if(draft.settings.heroImage===entry.image)draft.settings.heroImage=arr[0]?.image||'';
-        newImages.delete(entry.slug);renderPhotos();renderHero();
+        newImages.delete(entry.slug);renderPhotos();renderCategories();renderHero();
       }else renderServices();
       markDirty();return;
     }
@@ -226,7 +305,9 @@
         if(file.size>16*1024*1024)throw Error('Фото '+file.name+' больше 16 МБ. Уменьшите файл.');
         const large=await convert(file,1600,.82),small=await convert(file,480,.72);
         const slug='custom-'+crypto.randomUUID().slice(0,12);
-        const entry={slug,sourcePhoto:file.name,category:'detailing',categoryLabel:'Детейлинг кузова',
+        const chosen=draft.manifest.categories.find(cat=>cat.id===$('uploadCategory').value)||draft.manifest.categories[0];
+        if(!chosen)throw Error('Сначала создайте хотя бы один альбом.');
+        const entry={slug,sourcePhoto:file.name,category:chosen.id,categoryLabel:chosen.name,
           title:file.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').slice(0,100),
           description:'Фотография выполненной работы студии 24/38.',
           image:'assets/works/'+slug+'.webp',thumbnail:'assets/works/'+slug+'-sm.webp',
@@ -235,7 +316,7 @@
         newImages.set(slug,{large:large.blob,small:small.blob,preview});
         draft.manifest.items.unshift(entry);
       }
-      renderPhotos();renderHero();markDirty();
+      renderPhotos();renderCategories();renderHero();markDirty();
       notice('status','Фото подготовлены. Укажите названия работ и категории, затем нажмите «Опубликовать».');
     }catch(e){notice('status',e.message,true);}
     finally{$('files').value='';}
@@ -319,6 +400,9 @@
       if(!draft.settings.heroLead.trim())throw Error('Укажите подзаголовок главной страницы.');
       originalPhones=existingPhones(docs['assets/map.js'].content);
       newPhones=draft.phones.map(matchPhone);
+      if(!draft.manifest.categories.length)throw Error('Создайте хотя бы одну категорию.');
+      if(draft.manifest.categories.some(c=>!c.name.trim()))throw Error('Заполните названия всех альбомов.');
+      if(draft.manifest.items.some(item=>!draft.manifest.categories.some(c=>c.id===item.category)))throw Error('У фотографии выбран отсутствующий альбом.');
       files['index.html']=renderHomepage();
       files['projects.html']=renderPortfolio();
       files['services.html']=renderServicesPage();
@@ -371,7 +455,7 @@
     token=currentToken;
     const fetched=await Promise.all(docPaths.map(fetchDocument));
     docs=Object.fromEntries(docPaths.map((p,i)=>[p,fetched[i]]));
-    const manifest=JSON.parse(docs['assets/works/manifest.json'].content);
+    const manifest=normalizeManifest(JSON.parse(docs['assets/works/manifest.json'].content));
     draft={manifest,settings:JSON.parse(docs['assets/admin-settings.json'].content),
       services:readServices(docs['services.html'].content),
       phones:existingPhones(docs['assets/map.js'].content).map(x=>x.display)};
@@ -393,6 +477,9 @@
     document.querySelectorAll('[data-tab]').forEach(btn=>{const active=button===btn;btn.classList.toggle('active',active);btn.setAttribute('aria-selected',String(active));});
     document.querySelectorAll('.panel').forEach(panel=>panel.hidden=panel.id!==button.dataset.tab);
   }));
+  $('addCategory').addEventListener('click',addCategory);
+  $('categoryList').addEventListener('click',categoryAction);
+  $('categoryList').addEventListener('change',categoryChange);
   $('photoList').addEventListener('input',e=>applyListChanges('photo',e));
   $('photoList').addEventListener('change',e=>applyListChanges('photo',e));
   $('photoList').addEventListener('click',e=>listAction('photo',e));
