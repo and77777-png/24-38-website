@@ -245,14 +245,13 @@
     const items=draft.manifest.items;
     const codes=[...new Set(items.map(x=>x.category))];
     const list=['ppf','ceramic','polish','restoration','glass','tint','optics','wheels','bodywork','detailing','glassrepair','soundproof','pdr','anticorrosion',...codes].filter((x,i,a)=>a.indexOf(x)===i&&codes.includes(x));
-    const buttons='<button class="works-filter active" type="button" data-work-filter="all" aria-pressed="true">ВСЕ РАБОТЫ</button>'+
-      list.map(code=>'<button class="works-filter" type="button" data-work-filter="'+esc(code)+'" aria-pressed="false">'+esc(categories[code]||code).toUpperCase()+'</button>').join('');
+    const buttons='<button class="works-filter active" type="button" data-work-filter="all" aria-pressed="true">ВСЕ РАБОТЫ</button>';
     const cards=items.map((item,i)=>{
       const title=esc(item.title||''),desc=esc(item.description||''),id=cardId(item),hasTitle=Boolean(String(item.title||'').trim());
       return '<article class="works-card'+(hasTitle?'':' works-card--photo-only')+'" id="'+id+'" data-work-category="'+esc(item.category)+'">'+
         '<button type="button" class="works-image-button" data-work-open="'+i+'" aria-label="Открыть фотографию: '+(title||'автомобиля в студии')+'">'+
         '<img src="'+esc(item.image)+'" srcset="'+esc(item.thumbnail)+' 380w, '+esc(item.image)+' 900w" sizes="(max-width: 620px) calc(100vw - 34px), (max-width: 900px) 48vw, 31vw" alt="'+(title?title+'. '+desc:'Автомобиль в студии 24/38')+'" loading="lazy" decoding="async" width="'+(item.width||900)+'" height="'+(item.height||1600)+'">'+
-        '<span class="works-zoom" aria-hidden="true">↗</span></button>'+(hasTitle?'<div class="works-card-info"><span class="works-category">'+esc(item.categoryLabel||categories[item.category]||'Работа')+'</span><h3>'+title+'</h3><p>'+desc+'</p></div>':'')+'</article>';
+        '<span class="works-zoom" aria-hidden="true">↗</span></button>'+(hasTitle?'<div class="works-card-info"><h3>'+title+'</h3></div>':'')+'</article>';
     }).join('');
     let page=docs['projects.html'].content;
     const filterOpen='<div class="works-filters" role="group" aria-label="Фильтр фотографий работ">';

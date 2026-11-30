@@ -332,3 +332,8 @@ body{background:linear-gradient(155deg,#303640 0%,#252a32 46%,#333a44 100%) fixe
 .portfolio-service-noimage{height:44px;position:relative;background:linear-gradient(90deg,#3a3548,#343b45)}
 .portfolio-service-noimage .portfolio-service-counter{top:8px;left:15px}
 .portfolio-service-copy{min-height:113px}
+
+/* 24/38 photo = service. No duplicate thumbnails or studio label. */
+.works-toolbar .works-filters{display:none}
+.works-card-info{padding:16px 18px 20px;min-height:86px;display:flex;align-items:center}
+.works-card-info h3{font-size:clamp(17px,1.75vw,23px);line-height:1.25;margin:0;overflow-wrap:anywhere}
