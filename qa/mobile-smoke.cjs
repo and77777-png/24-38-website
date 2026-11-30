@@ -61,7 +61,7 @@ for(const width of viewports){
     }
     if(path==='services.html')assert(await p.locator('.service-item').count()===14,width+' services 14 items');
     if(path==='projects.html'){
-      assert(await p.locator('.works-card').count()===12,width+' portfolio 12 items');
+      assert(await p.locator('.works-card').count()===11,width+' portfolio 11 unique-angle items');
       await p.evaluate(()=>document.querySelectorAll('.works-card img').forEach(i=>i.loading='eager'));
       await p.waitForTimeout(400);
       const images=await p.locator('.works-card img').evaluateAll(async a=>{
@@ -71,7 +71,7 @@ for(const width of viewports){
       assert(images.every(i=>i.ok),width+' portfolio images load '+images.filter(i=>!i.ok).length+' missing');
       await p.locator('[data-work-filter="ppf"]').click();
       const visible=await p.locator('.works-card:visible').count();
-      assert(visible===7,width+' protection film filter shows 7');
+      assert(visible===6,width+' protection film filter shows 6');
       await p.locator('[data-work-filter="ceramic"]').click();
       assert(await p.locator('.works-card:visible').count()===1,width+' ceramic filter shows 1');
       await p.locator('[data-work-filter="polish"]').click();
@@ -81,7 +81,9 @@ for(const width of viewports){
       await p.locator('[data-work-filter="all"]').click();
       assert(await p.locator('.works-card--photo-only').count()===3,width+' three photos without captions');
       assert(await p.locator('[data-work-filter="studio"]').count()===0,width+' no studio category');
-      assert(await p.locator('.portfolio-service-card').count()===12,width+' 12 illustrated service directions');
+      assert(await p.locator('.portfolio-service-card').count()===12,width+' 12 service directions');
+      assert(await p.locator('.portfolio-service-card img').count()===0,width+' no repeated gallery images in services');
+      assert(await p.locator('.works-card img').evaluateAll(xs=>new Set(xs.map(x=>x.getAttribute('src'))).size===xs.length),width+' no identical gallery image URLs');
       assert(await p.locator('.portfolio-service-card').filter({hasText:'Окраска колёсных дисков'}).count()===1,width+' wheels service direction');
 
       await p.locator('[data-work-open]').first().click();
