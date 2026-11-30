@@ -5,3 +5,8 @@
 .album-placeholder{display:grid;place-items:center;width:125px;min-height:160px;border-radius:8px;border:1px dashed #748094;color:#c7cad3;text-align:center;font-size:12px;padding:8px;background:#262d37}
 .album-item .small{overflow-wrap:anywhere}
 @media(max-width:620px){.album-placeholder{width:95px;min-height:143px}}
+
+.album-upload-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.album-upload-controls label[for=uploadCategory]{color:#d6d6db;font-size:12px;white-space:nowrap}
+.album-upload-controls select{width:min(260px,100%);padding:11px 12px}
+@media(max-width:620px){.album-upload-controls{display:grid;grid-template-columns:1fr}.album-upload-controls select{width:100%}}
