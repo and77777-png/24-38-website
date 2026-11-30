@@ -61,7 +61,7 @@ for(const width of viewports){
     }
     if(path==='services.html')assert(await p.locator('.service-item').count()===14,width+' services 14 items');
     if(path==='projects.html'){
-      assert(await p.locator('.works-card').count()===19,width+' portfolio 19 items');
+      assert(await p.locator('.works-card').count()===12,width+' portfolio 12 items');
       await p.evaluate(()=>document.querySelectorAll('.works-card img').forEach(i=>i.loading='eager'));
       await p.waitForTimeout(400);
       const images=await p.locator('.works-card img').evaluateAll(async a=>{
@@ -69,12 +69,21 @@ for(const width of viewports){
        return a.map(i=>({ok:i.naturalWidth>0,url:i.currentSrc}))
       });
       assert(images.every(i=>i.ok),width+' portfolio images load '+images.filter(i=>!i.ok).length+' missing');
-      await p.locator('[data-work-filter="styling"]').click();
+      await p.locator('[data-work-filter="ppf"]').click();
       const visible=await p.locator('.works-card:visible').count();
-      assert(visible===2,width+' styling filter shows 2');
-      await p.locator('[data-work-filter="studio"]').click();
-      assert(await p.locator('.works-card:visible').count()===7,width+' studio filter shows 7');
+      assert(visible===7,width+' protection film filter shows 7');
+      await p.locator('[data-work-filter="ceramic"]').click();
+      assert(await p.locator('.works-card:visible').count()===1,width+' ceramic filter shows 1');
+      await p.locator('[data-work-filter="polish"]').click();
+      assert(await p.locator('.works-card:visible').count()===1,width+' polish filter shows 1');
+      await p.locator('[data-work-filter="tint"]').click();
+      assert(await p.locator('.works-card:visible').count()===1,width+' tint filter shows 1');
       await p.locator('[data-work-filter="all"]').click();
+      assert(await p.locator('.works-card--photo-only').count()===3,width+' three photos without captions');
+      assert(await p.locator('[data-work-filter="studio"]').count()===0,width+' no studio category');
+      assert(await p.locator('.portfolio-service-card').count()===12,width+' 12 illustrated service directions');
+      assert(await p.locator('.portfolio-service-card').filter({hasText:'Окраска колёсных дисков'}).count()===1,width+' wheels service direction');
+
       await p.locator('[data-work-open]').first().click();
       assert(await p.locator('.works-lightbox').isVisible(),width+' lightbox opens');
       await p.keyboard.press('Escape');
