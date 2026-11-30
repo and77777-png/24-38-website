@@ -1,7 +1,7 @@
 {
   "brand": "24/38",
   "status": "published",
-  "note": "12 направлений, 12 фотографий разных ракурсов без повторов",
+  "note": "Категории портфолио управляются через админ-панель. Пустые альбомы не показываются посетителям; фотографии и услуги независимы.",
   "items": [
     {
       "slug": "studio-7475",
@@ -50,21 +50,10 @@
       "description": ""
     },
     {
-      "slug": "studio-7480",
-      "sourcePhoto": "IMG_7480.jpeg",
-      "category": "tint",
-      "categoryLabel": "Тонирование авто, балконов и лоджий",
-      "title": "Тонирование авто, балконов и лоджий",
-      "description": "",
-      "image": "assets/works/studio-7480.webp",
-      "thumbnail": "assets/works/studio-7480-sm.webp",
-      "privacy": "На фотографиях с читаемыми регистрационными знаками номера размыты."
-    },
-    {
       "slug": "front-light-detail",
       "sourcePhoto": 8,
       "category": "optics",
-      "categoryLabel": "Автосвет, тюнинг оптики",
+      "categoryLabel": "Защита и тюнинг оптики",
       "title": "Автосвет, тюнинг оптики",
       "description": "",
       "image": "assets/works/front-light-detail.webp",
@@ -92,18 +81,6 @@
       "category": "glassrepair",
       "categoryLabel": "Ремонт сколов и трещин",
       "title": "Ремонт сколов и трещин",
-      "description": ""
-    },
-    {
-      "slug": "detail-7472",
-      "sourcePhoto": "IMG_7472.jpeg",
-      "image": "assets/works/detail-7472.webp",
-      "thumbnail": "assets/works/detail-7472-sm.webp",
-      "width": 900,
-      "height": 1600,
-      "category": "soundproof",
-      "categoryLabel": "Шумоизоляция",
-      "title": "Шумоизоляция",
       "description": ""
     },
     {
@@ -138,6 +115,83 @@
       "categoryLabel": "Окраска колёсных дисков",
       "title": "Окраска колёсных дисков",
       "description": ""
+    }
+  ],
+  "categories": [
+    {
+      "id": "ppf",
+      "name": "Оклейка бронеплёнкой",
+      "coverSlug": "studio-7475"
+    },
+    {
+      "id": "wheels",
+      "name": "Окраска колёсных дисков",
+      "coverSlug": "detail-7465"
+    },
+    {
+      "id": "polish",
+      "name": "Полировка кузова",
+      "coverSlug": "detail-7462"
+    },
+    {
+      "id": "ceramic",
+      "name": "Нанокерамические покрытия",
+      "coverSlug": "detail-7461"
+    },
+    {
+      "id": "optics",
+      "name": "Защита и тюнинг оптики",
+      "coverSlug": "front-light-detail"
+    },
+    {
+      "id": "glass",
+      "name": "Полировка стёкол",
+      "coverSlug": "studio-7478"
+    },
+    {
+      "id": "glassrepair",
+      "name": "Ремонт сколов и трещин",
+      "coverSlug": "detail-7464"
+    },
+    {
+      "id": "pdr",
+      "name": "Ремонт вмятин без покраски",
+      "coverSlug": "studio-7473"
+    },
+    {
+      "id": "anticorrosion",
+      "name": "Антикоррозийная обработка",
+      "coverSlug": "front-grille-film"
+    },
+    {
+      "id": "restoration",
+      "name": "Реставрация ЛКП",
+      "coverSlug": "detail-7470"
+    },
+    {
+      "id": "tint",
+      "name": "Тонировка стёкол",
+      "coverSlug": ""
+    },
+    {
+      "id": "tintoptics",
+      "name": "Тонировка оптики",
+      "coverSlug": ""
+    },
+    {
+      "id": "roof",
+      "name": "Оклейка крыши чёрной плёнкой",
+      "coverSlug": ""
+    },
+    {
+      "id": "detailing",
+      "name": "Детейлинг кузова",
+      "coverSlug": ""
+    },
+    {
+      "id": "bodywork",
+      "name": "Кузовные работы",
+      "coverSlug": ""
     }
   ]
 }
