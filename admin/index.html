@@ -28,7 +28,7 @@
 <button class="tab" data-tab="contacts" type="button" role="tab" aria-selected="false">Контакты</button>
 </div>
 <section id="gallery" class="panel">
-<div class="panel-intro"><div><h2>Фотографии работ</h2><p>Выбирайте альбом и подпись, отмечайте лучшие фотографии для главной. Новые категории и обложки настраиваются во вкладке «Альбомы». При загрузке снимки автоматически сжимаются в WebP.</p></div><label class="btn primary upload">+ Добавить фото<input id="files" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden></label></div>
+<div class="panel-intro"><div><h2>Фотографии работ</h2><p>Выбирайте альбом и подпись, отмечайте лучшие фотографии для главной. Новые категории и обложки настраиваются во вкладке «Альбомы». При загрузке снимки автоматически сжимаются в WebP.</p></div><div class="album-upload-controls"><label for="uploadCategory">Загрузить в альбом</label><select id="uploadCategory" aria-label="Альбом для новых фотографий"></select><label class="btn primary upload">+ Добавить фото<input id="files" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden></label></div></div>
 <div class="list" id="photoList"></div>
 </section>
 <section id="categories" class="panel" hidden>
