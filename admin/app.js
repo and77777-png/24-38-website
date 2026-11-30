@@ -154,6 +154,10 @@
   function renderCategories(){
     const cats=draft.manifest.categories;
     $('categoryCount').textContent=String(cats.length);
+    const picker=$('uploadCategory'),selected=picker.value;
+    picker.replaceChildren();
+    for(const cat of cats){const option=document.createElement('option');option.value=cat.id;option.textContent=cat.name;picker.append(option);}
+    if(cats.some(cat=>cat.id===selected))picker.value=selected;
     const fragment=document.createDocumentFragment();
     cats.forEach((cat,index)=>{
       const assigned=draft.manifest.items.filter(item=>item.category===cat.id);
@@ -301,7 +305,8 @@
         if(file.size>16*1024*1024)throw Error('Фото '+file.name+' больше 16 МБ. Уменьшите файл.');
         const large=await convert(file,1600,.82),small=await convert(file,480,.72);
         const slug='custom-'+crypto.randomUUID().slice(0,12);
-        const chosen=draft.manifest.categories[0]||{id:'detailing',name:'Детейлинг кузова'};
+        const chosen=draft.manifest.categories.find(cat=>cat.id===$('uploadCategory').value)||draft.manifest.categories[0];
+        if(!chosen)throw Error('Сначала создайте хотя бы один альбом.');
         const entry={slug,sourcePhoto:file.name,category:chosen.id,categoryLabel:chosen.name,
           title:file.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').slice(0,100),
           description:'Фотография выполненной работы студии 24/38.',
