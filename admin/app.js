@@ -1,4 +1,4 @@
-/* 24/38 / GitHub-backed content editor — credentials in memory only. */
+/* EscoCarS / GitHub-backed content editor — credentials in memory only. */
 (() => {
   'use strict';
   const REPO = 'and77777-png/24-38-website';
@@ -309,7 +309,7 @@
         if(!chosen)throw Error('Сначала создайте хотя бы один альбом.');
         const entry={slug,sourcePhoto:file.name,category:chosen.id,categoryLabel:chosen.name,
           title:file.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').slice(0,100),
-          description:'Фотография выполненной работы студии 24/38.',
+          description:'Фотография выполненной работы студии EscoCarS.',
           image:'assets/works/'+slug+'.webp',thumbnail:'assets/works/'+slug+'-sm.webp',
           width:large.width,height:large.height};
         const preview=URL.createObjectURL(small.blob);previews.add(preview);
@@ -331,7 +331,7 @@
       const title=esc(item.title||''),desc=esc(item.description||''),id=cardId(item),hasTitle=Boolean(String(item.title||'').trim());
       return '<article class="works-card'+(hasTitle?'':' works-card--photo-only')+'" id="'+id+'" data-work-category="'+esc(item.category)+'">'+
         '<button type="button" class="works-image-button" data-work-open="'+i+'" aria-label="Открыть фотографию: '+(title||'автомобиля в студии')+'">'+
-        '<img src="'+esc(item.image)+'" srcset="'+esc(item.thumbnail)+' 380w, '+esc(item.image)+' 900w" sizes="(max-width: 620px) calc(100vw - 34px), (max-width: 900px) 48vw, 31vw" alt="'+(title?title+'. '+desc:'Автомобиль в студии 24/38')+'" loading="lazy" decoding="async" width="'+(item.width||900)+'" height="'+(item.height||1600)+'">'+
+        '<img src="'+esc(item.image)+'" srcset="'+esc(item.thumbnail)+' 380w, '+esc(item.image)+' 900w" sizes="(max-width: 620px) calc(100vw - 34px), (max-width: 900px) 48vw, 31vw" alt="'+(title?title+'. '+desc:'Автомобиль в студии EscoCarS')+'" loading="lazy" decoding="async" width="'+(item.width||900)+'" height="'+(item.height||1600)+'">'+
         '<span class="works-zoom" aria-hidden="true">↗</span></button>'+(hasTitle?'<div class="works-card-info"><h3>'+title+'</h3></div>':'')+'</article>';
     }).join('');
     let page=docs['projects.html'].content;
@@ -343,7 +343,7 @@
     if(endFilter===-1||endFilter>gridStart)throw Error('Изменился шаблон фильтров галереи.');
     page=page.slice(0,filterStart)+filterOpen+buttons+'</div></div>'+gridOpen+cards+'</div>'+
       page.slice(noteStart).replace(/<p class="works-small-note">[\s\S]*?<\/p>/,
-        '<p class="works-small-note">В подборке '+items.length+' реальных фотографий работ и процессов студии 24/38.</p>');
+        '<p class="works-small-note">В подборке '+items.length+' реальных фотографий работ и процессов студии EscoCarS.</p>');
     return page;
   }
   function renderHomepage(){
@@ -406,7 +406,7 @@
       files['index.html']=renderHomepage();
       files['projects.html']=renderPortfolio();
       files['services.html']=renderServicesPage();
-      draft.manifest.note='Опубликовано '+draft.manifest.items.length+' фотографий работ и процессов студии 24/38.';
+      draft.manifest.note='Опубликовано '+draft.manifest.items.length+' фотографий работ и процессов студии EscoCarS.';
       draft.manifest.status='published';
       files['assets/works/manifest.json']=JSON.stringify(draft.manifest,null,2)+'\n';
       files['assets/admin-settings.json']=JSON.stringify(draft.settings,null,2)+'\n';
@@ -439,7 +439,7 @@
       notice('status','Файлы загружены. Сохраняю изменения и обновляю сайт…');
       const tree=await api('/git/trees','POST',{base_tree:commit.tree.sha,tree:entries});
       const newCommit=await api('/git/commits','POST',{
-        message:'Update 24/38 content via admin panel',
+        message:'Update EscoCarS content via admin panel',
         tree:tree.sha,parents:[oldCommit]
       });
       await api('/git/refs/heads/'+MAIN,'PATCH',{sha:newCommit.sha,force:false});

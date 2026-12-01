@@ -10,3 +10,5 @@
 .album-upload-controls label[for=uploadCategory]{color:#d6d6db;font-size:12px;white-space:nowrap}
 .album-upload-controls select{width:min(260px,100%);padding:11px 12px}
 @media(max-width:620px){.album-upload-controls{display:grid;grid-template-columns:1fr}.album-upload-controls select{width:100%}}
+
+.identity .mark{font:italic 800 34px/.95 'Arial Narrow',Arial,sans-serif;letter-spacing:-.06em;white-space:nowrap}.identity .mark b{color:#ff6600}@media(max-width:600px){.identity .mark{font-size:26px}.identity{gap:9px}.identity-text{display:none}}

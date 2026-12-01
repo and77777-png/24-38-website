@@ -1,4 +1,4 @@
-/* 24/38 — responsive map without Leaflet / external CSS dependencies.
+/* EscoCarS — responsive map without Leaflet / external CSS dependencies.
    Only the OSM iframe loads external content. Addresses and route links remain
    available if the embedded map does not load. */
 (() => {
