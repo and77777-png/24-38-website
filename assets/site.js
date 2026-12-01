@@ -17,7 +17,7 @@
   $$('[data-close]').forEach(el=>el.addEventListener('click',closeModal));
   modal?.addEventListener('click',e=>{if(e.target===modal)closeModal()});
   $('#copy-request')?.addEventListener('click',async()=>{
-    const txt=`Обращение в 24/38\n${area.value.trim()||'Здравствуйте! Хочу обсудить услугу.'}`;
+    const txt=`Обращение в EscoCarS\n${area.value.trim()||'Здравствуйте! Хочу обсудить услугу.'}`;
     try{await navigator.clipboard.writeText(txt);status.textContent='Текст скопирован. Позвоните в выбранный филиал.'}
     catch(err){status.textContent='Копирование не удалось. Выделите текст вручную.'}
   });

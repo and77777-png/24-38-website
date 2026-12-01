@@ -1,4 +1,4 @@
-/* 24/38 – albums by work category. Reads the same manifest as the GitHub admin. */
+/* EscoCarS – albums by work category. Reads the same manifest as the GitHub admin. */
 (() => {
   'use strict';
   const grid=document.getElementById('works-grid');
@@ -113,7 +113,7 @@
       grid.append(article);
     });
     const note=document.querySelector('.works-small-note');
-    if(note)note.textContent='Категории работ 24/38 · '+valid.length+' реальных фотографий в '+albums.length+' альбомах.';
+    if(note)note.textContent='Категории работ EscoCarS · '+valid.length+' реальных фотографий в '+albums.length+' альбомах.';
     const hash=decodeURIComponent(location.hash.slice(1));
     if(hash.startsWith('album-')){
       const id=hash.slice(6),group=albums.find(g=>g.category.id===id);
